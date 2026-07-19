@@ -1,13 +1,22 @@
 from reportlab.pdfgen import canvas
 from datetime import datetime
+import pytz
 import os
 
 
 
 def generar_pdf(productos):
 
+    # Zona horaria de Ecuador
+    zona_ecuador = pytz.timezone("America/Guayaquil")
+
+    # Obtener fecha y hora correcta de Ecuador
+    ahora = datetime.now(zona_ecuador)
+
+
+
     # Crear nombre único para el PDF
-    fecha_archivo = datetime.now().strftime("%d-%m-%Y_%H-%M")
+    fecha_archivo = ahora.strftime("%d-%m-%Y_%H-%M")
 
     nombre_archivo = f"Informe_{fecha_archivo}.pdf"
 
@@ -15,6 +24,7 @@ def generar_pdf(productos):
 
     # Carpeta donde se guardarán los PDF
     carpeta_pdf = "pdf_generados"
+
 
 
     # Crear carpeta si no existe
@@ -33,7 +43,7 @@ def generar_pdf(productos):
 
 
 
-    fecha = datetime.now().strftime("%d/%m/%Y")
+    fecha = ahora.strftime("%d/%m/%Y")
 
 
 
